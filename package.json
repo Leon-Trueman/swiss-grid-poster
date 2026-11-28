@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Swiss-style typographic poster generator on a strict column grid. Vite + vanilla JS + SVG.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

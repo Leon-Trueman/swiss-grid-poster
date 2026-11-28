@@ -4,6 +4,8 @@ A browser tool that generates Swiss-style typographic posters on a strict grid. 
 
 Built with Vite and vanilla JavaScript. There is no framework and no canvas drawing: the poster is a plain SVG string built from data.
 
+**Live:** https://swiss-grid-poster-one.vercel.app
+
 Slot #03 of my portfolio: https://leon-trueman.vercel.app
 
 ## Features
@@ -115,6 +117,10 @@ npm test          # layout property test (grid, margins, overlaps, determinism)
 ## Embedding
 
 `vercel.json` sends `Content-Security-Policy: frame-ancestors 'self' https://leon-trueman.vercel.app http://localhost:3000`. Only this site, my portfolio, and the portfolio's local dev server can show the page in an iframe.
+
+## License
+
+MIT © 2026 Leon Trueman Tambunan. See [LICENSE](LICENSE).
 
 ## Author
 
