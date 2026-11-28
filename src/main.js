@@ -8,6 +8,7 @@ import { renderSvg } from "./poster.js";
 import { PRESETS } from "./presets.js";
 import { measure, loadFonts } from "./measure.js";
 import { MAX_SEED, randomSeed } from "./random.js";
+import { exportSvg, exportPng } from "./export.js";
 
 const form = document.getElementById("controls");
 const posterEl = document.getElementById("poster");
@@ -72,6 +73,26 @@ document.getElementById("randomize").addEventListener("click", () => {
   render();
   statusEl.textContent = `New composition, seed ${current.settings.seed}.`;
 });
+
+// Export buttons: disabled while working, result announced to screen readers.
+async function runExport(button, kind) {
+  const { settings } = current;
+  const filename = `swiss-grid-poster-${settings.seed}.${kind}`;
+  button.disabled = true;
+  statusEl.textContent = `Exporting ${kind.toUpperCase()}…`;
+  try {
+    await (kind === "svg" ? exportSvg : exportPng)(current, filename);
+    statusEl.textContent = `Exported ${filename}.`;
+  } catch {
+    statusEl.textContent = `Export failed. Please try again.`;
+  } finally {
+    button.disabled = false;
+  }
+}
+const svgBtn = document.getElementById("export-svg");
+const pngBtn = document.getElementById("export-png");
+svgBtn.addEventListener("click", () => runExport(svgBtn, "svg"));
+pngBtn.addEventListener("click", () => runExport(pngBtn, "png"));
 
 await loadFonts();
 render();
