@@ -56,7 +56,10 @@ function textBlock({ text, size, family, weight, tracking = 0, maxWidth, baselin
   const lines = wrap(text, maxWidth, width, breakWords);
   if (!lines || !lines.length) return null;
   // Leading and first-baseline offset are whole HALF-baseline units, so every line lands on the half-baseline grid.
-  const lineHeight = toUnits(size * leading, baseline / 2);
+  // The first baseline is rounded up; leading is rounded to the NEAREST half unit (never tighter than 0.88 em).
+  const half = baseline / 2;
+  let lineHeight = Math.max(1, Math.round((size * leading) / half)) * half;
+  if (lineHeight < size * 0.88) lineHeight += half;
   const firstBaseline = toUnits(size * CAP, baseline / 2);
   return {
     lines,
