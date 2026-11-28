@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Generate Swiss-style typographic posters on a strict column and baseline grid. Export as SVG or PNG." />
+    <title>Swiss Grid Poster Engine</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0d10'/%3E%3Crect x='3' y='3' width='4' height='10' fill='%2310b981'/%3E%3Crect x='9' y='3' width='4' height='2' fill='%23e6e9ee'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to controls</a>
+    <header class="topbar">
+      <p class="brand">Swiss Grid Poster Engine</p>
+      <p class="mono muted">SVG · column + baseline grid</p>
+    </header>
+
+    <main class="app">
+      <section class="stage" aria-labelledby="stage-title">
+        <h1 id="stage-title" class="sr-only">Poster preview</h1>
+        <div id="poster" class="poster-frame"></div>
+        <p id="poster-meta" class="mono muted meta"></p>
+      </section>
+
+      <form id="controls" class="controls" aria-label="Poster controls" novalidate>
+        <fieldset>
+          <legend>Text</legend>
+          <label class="field">
+            <span>Title</span>
+            <input name="title" type="text" maxlength="60" autocomplete="off" value="Form Follows Grid" />
+          </label>
+          <label class="field">
+            <span>Subtitle</span>
+            <textarea name="subtitle" rows="2" maxlength="140">A typographic poster built on a strict column and baseline grid</textarea>
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <input name="year" type="text" maxlength="12" autocomplete="off" inputmode="numeric" value="2026" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Grid</legend>
+          <label class="field range" for="cols">
+            <span>Columns <output name="colsOut" for="cols">12</output></span>
+            <input id="cols" name="cols" type="range" min="4" max="12" step="1" value="12" />
+          </label>
+          <label class="field range" for="margin">
+            <span>Margin <output name="marginOut" for="margin">40</output> pt</span>
+            <input id="margin" name="margin" type="range" min="16" max="80" step="4" value="40" />
+          </label>
+          <label class="field range" for="gutter">
+            <span>Gutter <output name="gutterOut" for="gutter">12</output> pt</span>
+            <input id="gutter" name="gutter" type="range" min="0" max="32" step="2" value="12" />
+          </label>
+          <label class="check">
+            <input name="showGrid" type="checkbox" checked />
+            <span>Show grid lines</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Typography</legend>
+          <label class="field">
+            <span>Type scale</span>
+            <select name="scale" id="scale"></select>
+          </label>
+          <label class="field range" for="baseSize">
+            <span>Base size <output name="baseSizeOut" for="baseSize">10</output> pt</span>
+            <input id="baseSize" name="baseSize" type="range" min="8" max="14" step="1" value="10" />
+          </label>
+          <fieldset class="segmented">
+            <legend>Alignment</legend>
+            <label><input type="radio" name="align" value="left" checked /><span>Left</span></label>
+            <label><input type="radio" name="align" value="right" /><span>Right</span></label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Color</legend>
+          <div class="segmented swatches" id="presets"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Composition</legend>
+          <div class="row">
+            <label class="field grow">
+              <span>Seed</span>
+              <input name="seed" type="number" min="1" max="99999" step="1" value="1926" inputmode="numeric" />
+            </label>
+            <button type="button" id="randomize" class="btn primary">Randomize</button>
+          </div>
+          <p class="hint">Same seed + same settings = same poster.</p>
+        </fieldset>
+      </form>
+    </main>
+
+    <p id="status" class="sr-only" aria-live="polite"></p>
+  </body>
+</html>
